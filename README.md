@@ -12,6 +12,9 @@ Python pipelines that train, validate, and publish its models.
 [free EPUB](https://github.com/bgweber/AdtechBook/releases/latest) ·
 [paperback on Amazon](https://www.amazon.com/dp/B0HSX91M9W)
 
+Finding the book or simulator useful? [Leaving a quick rating or review on
+Amazon](https://www.amazon.com/review/create-review?asin=B0HSX91M9W) (no purchase required) helps other engineers discover it.
+
 The EPUB's equations need a reader with math (MathML) support, such as Apple
 Books, Thorium Reader, or Calibre. Kindle doesn't support it and shows the
 equations garbled, so on Kindle, read the chapters with equations online.
