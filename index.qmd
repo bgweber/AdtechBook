@@ -1,3 +1,9 @@
+---
+# Google Scholar meta tags (citation_title, citation_author, ...) for the
+# book, on the home page only: chapter pages would get malformed titles.
+google-scholar: true
+---
+
 # Welcome {.unnumbered}
 
 ::: {.content-visible when-format="html:js"}
