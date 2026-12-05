@@ -87,7 +87,7 @@ Run the market and the crawl bidder for one simulated day. Then look at three th
 
 :::
 
-## Start Managed, Build as if Self-Serve
+## Start Managed, Build as If Self-Serve
 
 In @sec-inside-a-demand-side-platform, we saw two ways of selling a DSP. In a managed service, the DSP's own team sets up and runs campaigns for advertisers. In a self-serve platform, advertisers do it themselves through a UI or an API. A new DSP almost always starts managed. There are only a few campaigns, the advertisers are taking a chance on an unproven platform, and they want a person to talk to.
 

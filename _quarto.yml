@@ -133,7 +133,7 @@ format:
     documentclass: scrbook
     classoption:
       - twoside
-      - open=any                # chapters start on the next page: no blank pages before them
+      - open=right              # parts and chapters start on a right-hand (odd) page
       - cleardoublepage=empty
       - chapterprefix=true
       - headings=normal
@@ -141,8 +141,8 @@ format:
     geometry:
       - paperwidth=7in
       - paperheight=10in
-      - inner=0.875in           # the gutter stays wide: at ~400+ pages the spine eats into it
-      - outer=0.75in
+      - inner=1in               # wide gutter: at ~450 pages the binding curve eats into it
+      - outer=0.625in           # inner + outer = 1.625in keeps the 5.375in text width
       - top=0.75in
       - bottom=0.65in
       - bindingoffset=0in

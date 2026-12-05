@@ -30,7 +30,7 @@ Kindle, read the chapters with equations here instead. The
 :::
 :::
 
-## How to use this book
+## How to Use This Book
 
 Most chapters explain one part of a DSP and include an exercise on adsim,
 the book's simulated ad market, which knows the true click, install, and lift

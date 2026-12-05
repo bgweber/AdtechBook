@@ -199,7 +199,9 @@ compose.yaml                Docker Compose: the bidder, the trainer, and the sim
 WALKTHROUGH.md              Every exercise's commands (WALKTHROUGH-windows.md for PowerShell)
 AGENTS.md                   Guidance for AI coding agents working through the exercises
 images/                     Figures, the ebook cover (cover.jpg, added to the EPUB by
-                            scripts/polish_epub.py), and the README cover (cover-front.jpg)
+                            scripts/polish_epub.py), and the README cover (cover-front.jpg).
+                            Console screenshots are color for the web and EPUB, with a
+                            high-contrast grayscale *-print.png version for the print PDF
 styles/preamble.tex         Print styling: headers, code boxes, copyright page
 styles/epub.css             Ebook styling
 scripts/polish_epub.py      Makes the EPUB a native ebook (runs after each render)

@@ -168,11 +168,11 @@ The personalized model is a small stand-in for the neural-linear bandit: the fea
 
 : Creative selection replayed over days 9 to 13 of the Part IV dataset, 94,840 impressions. Installs are expected installs from the true rates; the test days are days 11 to 13, when each campaign's new creative is available. {#tbl-c36-results tbl-colwidths="[34,12,11,11,16,16]"}
 
-Personalization doubles the gain of per-campaign sampling and ties the best fixed creative in hindsight, which no online policy can know, and on the test days it beats it, 1,030 installs against 1,021. Per-campaign sampling can only find each campaign's best creative on average, and it does that slowly. It also overspends on new creatives: it gives them 54% of test-day impressions, because a new creative's posterior is wide, while the oracle gives them 30%. The personalized model gives them 38%, because the style and format of a new creative tell it what to expect before its first impression: it's the content prior from earlier in this chapter, with tags in place of embeddings. The device-history weights are all positive and well determined: a device that installs from a style is more likely to install from the next creative in it.
+Personalization doubles the gain of per-campaign sampling and ties the best fixed creative in hindsight, and on the test days it beats it, 1,030 installs against 1,021. Per-campaign sampling overspends on new creatives: it gives them 54% of test-day impressions, because a new creative's posterior is wide, while the oracle gives them 30%. The personalized model gives them 38%, because the style and format of a new creative tell it what to expect before its first impression.
 
 History is where the gain comes from. Measured as a share of the oracle's installs, the personalized policy matches per-campaign sampling on devices with fewer than 20 logged impressions before the replay, 85.8% for both, and pulls ahead with more history: 87.8% against 84.4% for devices with 20 to 100, and 86.8% against 82.7% for devices with more.
 
-It's still only 28% of the oracle's gain. Two weeks of impressions give most devices a handful of impressions per style, which is a noisy estimate of a preference, and three creatives per campaign is a small choice. Longer creative histories, learned creative and device towers in place of hand-built rates, fatigue, and the hundreds of creatives that generated variants bring are where the rest of the gain is, and they're the exercise.
+It's still only 28% of the oracle's gain. Two weeks give most devices only a handful of impressions per style, and three creatives per campaign is a small choice.
 
 ::: {.callout-tip title="Try it on the simulator"}
 Replay the Part IV dataset's validation and test days with the market's true creative rates, and compare random selection, per-campaign Thompson sampling, personalized Thompson sampling over creative content and the device's creative history, the best fixed creative in hindsight, and the oracle. Compare installs, the share of the oracle's gain, how each policy treats a new creative, and the gain by how much history a device has.
@@ -185,9 +185,7 @@ Scaling up is yours: longer creative histories, creative and device towers train
 
 ## Conclusion
 
-In this chapter, we chose creatives per device. Per-campaign testing finds the best creative on average and learns nothing across creatives, so we followed the progression to contextual bandits with embeddings. A mock creative showed how tags and content embeddings describe a creative before its first impression, and how a creative tower turns them into a vector, with ID dropout to handle new creatives. A tower model scores devices and creatives with a few dot products, the device side runs once per request in ONNX, and creative vectors are precomputed, so scoring a hundred creatives takes microseconds. Fatigue is measured per device and per creative, campaigns and creatives are scored jointly, neural-linear Thompson sampling explores in embedding space, creative results are checked against incrementality, and what the models learn goes back to advertisers' creative teams.
-
-Those are all the models of the state-of-the-art DSP. Running them is its own problem: many model families, at scale, with automation and a learning loop from incidents.
+In this chapter, we chose creatives per device, with contextual bandits over content embeddings and a tower model that scores a hundred creatives in microseconds. Those are all the models of the state-of-the-art DSP.
 
 [^c36-parallel]: "Parallel Ranking of Ads and Creatives in Real-Time Advertising Systems," AAAI, 2024, arXiv:2312.12750, <https://arxiv.org/abs/2312.12750>
 

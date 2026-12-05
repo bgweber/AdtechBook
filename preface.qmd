@@ -103,7 +103,7 @@ Each "Try it on the simulator" box ends with a status line that names the versio
 
 All of the code is in the book's GitHub repository. Longer listings, schema walkthroughs, and notebooks are in the online edition and the repository rather than in print.
 
-The book is available in three editions. The online edition and an EPUB for e-readers are free at <https://bgweber.github.io/AdtechBook/>. The print edition is in black and white, and figures are designed to be readable in grayscale. Some long lines of code are wrapped in the print edition to fit the page.
+The book is available in three editions. The online edition and an EPUB for e-readers are free at <https://bgweber.github.io/AdtechBook/>. The print edition is in black and white: figures are designed to be readable in grayscale, and the console screenshots are high-contrast grayscale versions of the color ones online. Some long lines of code are wrapped in the print edition to fit the page.
 
 The book is openly licensed, and its source is at [github.com/bgweber/AdtechBook](https://github.com/bgweber/AdtechBook). The text and figures are licensed under CC BY-NC-SA 4.0, and the code, including the code samples in this book, under the MIT License, so you can copy the code into your own projects. Corrections and contributions are welcome; the repository explains how.
 
