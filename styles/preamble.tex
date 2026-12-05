@@ -2,8 +2,8 @@
 % KDP 7" x 10" black-and-white print styling (included in the PDF header)
 % Keep these values in sync with _quarto.yml. Layout follows O'Reilly
 % conventions: "Chapter N." labels, unnumbered sections, roman-numbered
-% front matter, chapters starting on the next page, left or right
-% (open=any: no blank pages, for a thinner book).
+% front matter, parts and chapters starting on a right-hand page
+% (open=right: a blank left page before them where needed).
 % =====================================================================
 \newcommand{\BookTitle}{Machine Learning in Mobile AdTech}
 \newcommand{\BookAuthor}{Ben G Weber}
@@ -42,6 +42,9 @@
 % ---------------------------------------------------------------------
 \renewcommand*{\chapterformat}{\chapapp~\thechapter.\enskip}
 \renewcommand*{\partformat}{\partname~\thepart.}
+% Caption labels: "Figure 9.2: ...", not KOMA's default "Figure 9.2.: ...".
+\renewcommand*{\figureformat}{\figurename~\thefigure}
+\renewcommand*{\tableformat}{\tablename~\thetable}
 \setcounter{secnumdepth}{0}
 % Let pages end a line or two short instead of stretching the space around
 % headings to fill every page to the same depth.
@@ -167,7 +170,7 @@
   resulting from the use of the information it contains.\\[0.5em]
   ISBN: 9798144378116 (paperback)
   \\[0.5em]
-  First edition, \BookYear.\\
+  First edition, \BookYear. Version 1.1, December \BookYear.\\
   A free online edition is available at
   \texttt{https://bgweber.github.io/AdtechBook/}.
 }

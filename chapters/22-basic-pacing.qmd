@@ -98,7 +98,7 @@ $$\gamma = \min(\gamma_{\text{budget}}, \gamma_{\text{goal}})$$
 
 When the campaign can spend its budget within its goal, the budget controller sets $\gamma$. When it can't, the goal controller holds it back, and the campaign underspends rather than missing its target. Which one should win is the advertiser's choice, and @sec-the-unified-pricing-equation adds campaigns that prefer budget priority.
 
-The goal controller has a problem the spend controller doesn't: its input is delayed. Spend is known within minutes, but installs take hours to days, and revenue longer. So the two controllers run on different loops. The spend controller is the fast loop, every few minutes. The goal controller is a slow loop, updated a few times a day from matured labels, using predicted outcomes for recent impressions and correcting as real ones arrive.
+The goal controller has a problem the spend controller doesn't: its input is delayed. Spend is known within minutes, but installs take hours to days, and revenue longer. So the spend controller runs every few minutes, and the goal controller a few times a day, from matured labels, using predicted outcomes for recent impressions and correcting as real ones arrive.
 
 ## Replacing Manual Overbids
 
@@ -110,8 +110,6 @@ A pacing controller is the bounded, automated replacement for most overbids, bec
 2. **Cap them,** so no new overbid can exceed a limit, and existing ones are brought down to it.
 3. **Move spend control into $\gamma$.** Turn on the controller for the campaign with its overbid still in place, then lower the overbid in steps while the controller makes up the difference.
 4. **Retire them.** When the overbid reaches 1, remove it, and leave the campaign to the controller.
-
-Some manual control remains legitimate, such as a deliberate push for a launch week. That belongs in the campaign's budget and goal, where the controller can act on it, not in a multiplier that bypasses the pricing.
 
 The reference DSP takes a manual overbid per campaign, logged apart from $\gamma$. We gave campaign 9 an overbid of 2 and played a day. The controller fought it: $\gamma$ fell to its floor of 0.3 within hours, and the campaign ran ahead of plan all day anyway, because the overbid had used up the controller's room. Then we lowered it in steps, a day each. At 1.5, $\gamma$ stayed pinned at 0.3. At 1, it rose to about 0.5, and the campaign tracked its plan through the day, in @fig-c22-overbid, with the controller in charge again. An overbid doesn't add to the controller; it takes away its range.
 
@@ -140,7 +138,7 @@ Pacing gets its own dashboard panels and alerts:
 
 ## First-Time Pitfalls
 
-- **Controller windup at the start of the day.** The integral term accumulates error while a campaign can't spend, such as overnight in its geo, and then overshoots when traffic arrives. Bound the integral, reset or decay it daily, and ramp $\gamma$ at the start of the day. The reference DSP's controller holds still until 1% of the day's plan has passed, so a campaign that started the day at a forecast of 2 bid at twice its value through the quiet first hour; it now starts each day at no more than 1, and the step limit raises $\gamma$ toward its starting value over the first hour of control.
+- **Controller windup at the start of the day.** The integral term accumulates error while a campaign can't spend, such as overnight in its geo, and then overshoots when traffic arrives. Bound the integral, reset or decay it daily, and ramp $\gamma$ at the start of the day. In the reference DSP, a campaign that started the day at a forecast of 2 bid at twice its value through the quiet first hour; the controller now starts each day at no more than 1.
 - **A spend spike when the day resets.** Every campaign starts the day with a full budget and a fresh controller. Stagger resets, or carry $\gamma$ over from the previous day's end. The reference DSP's throttling, in Part II, first reset every campaign's rate to 100% at midnight, with the same result.
 - **Budget edits mid-day.** When an advertiser changes a budget during the day, decide whether the plan resets or continues from the spend so far, and test both cases.
 
@@ -153,6 +151,6 @@ Pace a campaign through a simulated day with the PI controller, starting from th
 
 ## Conclusion
 
-In this chapter, we replaced throttling and manual levers with a controller on the pacing multiplier $\gamma$. Bid modification gives up the least valuable impressions first, so it beats throttling for the same spend. A PI controller in log space, with a gain from the win model's spend elasticity and a feedforward start from a replay forecast, keeps spend on plan. A slower goal controller holds bids back when spending the budget would miss the target, overbids migrate into the controller in steps, and new campaigns and weekly budgets get their own handling, with pacing monitored like any model.
+In this chapter, we replaced throttling and manual overbids with a controller on the pacing multiplier $\gamma$. A PI controller, started from a replay forecast, keeps spend on plan, and a slower goal controller holds bids back when spending the budget would miss the target.
 
 But attributed results include installs that would have happened anyway. Next, we measure how many installs the DSP actually causes.
