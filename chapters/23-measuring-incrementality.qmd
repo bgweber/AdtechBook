@@ -131,9 +131,9 @@ where $\bar{Y}$ is the outcome rate and $\bar{W}$ is the observed win rate in ea
 
 The simplest approach estimates $r$ per segment from holdouts or exploration, shrinks small segments toward the overall average, and multiplies it into the value. A segment might be an exchange, a user type (new, lapsed, payer), and a frequency bucket:
 
-$$\tilde{r}_s = \frac{n_s\,\hat{r}_s + k\,\bar{r}}{n_s + k}$$
+$$\tilde{r}_s = \frac{n_s\,\hat{r}_s + k\,r_0}{n_s + k}$$
 
-Here, $\hat{r}_s$ is the measured ratio in segment $s$, $n_s$ is the number of incremental installs behind it, $\bar{r}$ is the overall ratio, and $k$ sets the strength of the shrinkage. Segment ratios are coarse, but they're robust with little data, easy to explain to advertisers, and they surface the main patterns quickly. This is where I would start.
+Here, $\hat{r}_s$ is the measured ratio in segment $s$, $n_s$ is the number of incremental installs behind it, $r_0$ is the overall ratio, and $k$ sets the strength of the shrinkage. Segment ratios are coarse, but they're robust with little data, easy to explain to advertisers, and they surface the main patterns quickly. This is where I would start.
 
 ## Sizing and Paying for the Holdout
 

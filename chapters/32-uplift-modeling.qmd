@@ -80,17 +80,18 @@ The inputs come from the DSP's own bid stream (which apps and exchanges a device
 
 The incrementality ratio enters the pricing equation from @sec-pricing-for-goals as one more term in the advertiser value, before shading. There are two ways to use it, and the advertiser should choose, because they're billed on attributed outcomes:
 
-$$\text{tilt:} \quad A = 1000\,\kappa\,p_{attr}\,V \times \big(1 - \alpha + \alpha\,r(x)\big)$$
+$$\text{tilt:} \quad A = 1000\,\kappa\,p_{attr}\,V \times \big(1 - \alpha + \alpha\,r(x)/\bar{r}\big)$$
 
 $$\text{incremental goal:} \quad A = 1000\,\kappa\,p_{attr}\,r(x) \times T_{iCPI}$$
 
-Here, $A$ is the advertiser value per thousand impressions, $\kappa$ is the calibration multiplier, and $V$ is the value of an install under the campaign's goal, such as its target CPI. With the **tilt**, the campaign keeps its attributed goal, and $\alpha \in [0, 1]$ sets how strongly low-lift segments are discounted. Attributed CPI rises slightly, and incremental installs per dollar rise. With an **incremental goal**, the advertiser sets a target cost per incremental install, $T_{iCPI}$, and bids are priced on uplift directly. This mode suits advertisers who run their own lift tests and trust them over last-touch numbers.
+Here, $A$ is the advertiser value per thousand impressions, $\kappa$ is the calibration multiplier, and $V$ is the value of an install under the campaign's goal, such as its target CPI. In the tilt, $\bar{r}$ is the uplift model's average ratio over the bids the DSP makes. Dividing by it keeps the average bid about where it was, so the tilt moves money toward devices where our ads make a difference instead of just lowering spend. The reference DSP also caps the tilt at 2. With the **tilt**, the campaign keeps its attributed goal, and $\alpha \in [0, 1]$ sets how strongly low-lift segments are discounted. Attributed CPI rises slightly, and incremental installs per dollar rise. With an **incremental goal**, the advertiser sets a target cost per incremental install, $T_{iCPI}$, and bids are priced on uplift directly. This mode suits advertisers who run their own lift tests and trust them over last-touch numbers.
 
 The pacing system in @sec-basic-pacing works the same way with either form, because it only sees the value. Two notes are worth keeping in mind. The calibration multiplier $\kappa$ corrects bias in attributed predictions and doesn't measure incrementality, so the two terms are separate. And with an incremental goal, the goal controller measures surplus on incremental outcomes, which arrive only through holdouts and exploration, so its slow loop runs on test readouts rather than daily cohorts. @tbl-c24b-pricing lists the new pricing inputs.
 
 | Input | Symbol | Source | Default to start |
 |---|---|---|---|
 | Incrementality ratio | $r(x)$ | Segment table or uplift model | 1 |
+| Average ratio over the bids made | $\bar{r}$ | Segment table or uplift model | 1 |
 | Tilt strength | $\alpha$ | Campaign, advertiser opt-in | 0 |
 | Incremental CPI target | $T_{iCPI}$ | Campaign, advertiser opt-in | Not set |
 
