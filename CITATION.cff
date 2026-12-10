@@ -5,8 +5,8 @@ type: software
 authors:
   - family-names: Weber
     given-names: Ben G
-version: 1.1.0
-date-released: 2026-12-04
+version: 1.1.1
+date-released: 2026-12-09
 url: "https://bgweber.github.io/AdtechBook/"
 repository-code: "https://github.com/bgweber/AdtechBook"
 license:
